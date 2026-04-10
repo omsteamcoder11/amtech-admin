@@ -3,7 +3,8 @@ import { useState, useEffect } from 'react'
 
 const getLinks = (unreadCount) => [
   { to: '/', label: 'Dashboard', icon: '⬡', exact: true },
-  { to: '/categories', label: 'Categories', icon: '❖' },
+  { to: '/category', label: 'Category', icon: '🗂' },
+  { to: '/products', label: 'Products', icon: '⬛' },
   { to: '/enquiries', label: 'Enquiries', icon: '✦', badge: unreadCount || null },
 ]
 
@@ -22,7 +23,6 @@ export default function MainLayout() {
 
   const currentPage = links.find(l => isActive(l))
 
-  // ── Fetch real unread count every 30 seconds ──────────────────────────────
   useEffect(() => {
     const fetchUnread = async () => {
       try {
@@ -130,11 +130,12 @@ export default function MainLayout() {
         }
         .S.col .SN-lbl { opacity:0; }
 
+        /* ✅ FIX: color changed from var(--text2) to var(--text), weight 500→600 */
         .NI {
           display:flex; align-items:center; gap:12px;
           padding:10px 13px; border-radius:10px;
-          text-decoration:none; color:var(--text2);
-          font-size:13.5px; font-weight:500;
+          text-decoration:none; color:var(--text);
+          font-size:13.5px; font-weight:600;
           transition:all .18s ease;
           position:relative; overflow:hidden; white-space:nowrap;
         }
@@ -256,6 +257,19 @@ export default function MainLayout() {
         .TB-srch input { background:none; border:none; outline:none; color:var(--text); font-size:12.5px; width:100%; font-family:'Outfit',sans-serif; }
         .TB-srch input::placeholder { color:var(--text3); }
 
+        /* View Website button */
+        .VW-btn {
+          display:flex; align-items:center; gap:6px;
+          padding:7px 14px; border-radius:9px;
+          background:linear-gradient(135deg,#f59e0b,#d97706);
+          color:#000; font-weight:700; font-size:12px;
+          text-decoration:none; white-space:nowrap;
+          box-shadow:0 4px 14px rgba(245,158,11,0.3);
+          transition:all .2s; border:none; cursor:pointer;
+          font-family:'Outfit',sans-serif;
+        }
+        .VW-btn:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(245,158,11,0.4); }
+
         /* Action buttons */
         .TB-acts { display:flex; align-items:center; gap:7px; }
         .IB {
@@ -338,11 +352,12 @@ export default function MainLayout() {
           .S.mob { transform:translateX(0); }
           .TB-srch { display:none; }
           .DT-chip { display:none; }
+          .VW-btn .vw-txt { display:none; }
+          .VW-btn { padding:7px 10px; }
         }
       `}</style>
 
       <div className="L">
-        {/* Mobile overlay */}
         {mobileOpen && <div className="MOV" onClick={() => setMobileOpen(false)} />}
 
         {/* ── SIDEBAR ── */}
@@ -353,6 +368,29 @@ export default function MainLayout() {
               <div className="SB-name">Amtech</div>
               <div className="SB-tag">Admin Panel</div>
             </div>
+          </div>
+
+          {/* View Website Button */}
+          <div style={{ padding:'10px 10px', borderBottom:'1px solid var(--border)' }}>
+            <a
+              href={import.meta.env.VITE_BASE_URL || 'http://localhost:3000'}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display:'flex', alignItems:'center', justifyContent:'center', gap:8,
+                padding:'11px 14px', borderRadius:11,
+                background:'linear-gradient(135deg,#f59e0b,#d97706)',
+                color:'#000', fontWeight:800, fontSize:13,
+                textDecoration:'none', width:'100%', boxSizing:'border-box',
+                boxShadow:'0 4px 18px rgba(245,158,11,0.35)',
+                transition:'all .2s',
+              }}
+              onMouseEnter={e => { e.currentTarget.style.boxShadow='0 6px 24px rgba(245,158,11,0.5)'; e.currentTarget.style.transform='translateY(-1px)'; }}
+              onMouseLeave={e => { e.currentTarget.style.boxShadow='0 4px 18px rgba(245,158,11,0.35)'; e.currentTarget.style.transform='translateY(0)'; }}
+            >
+              <span style={{ fontSize:16, flexShrink:0 }}>🌐</span>
+              <span style={{ transition:'opacity .28s', whiteSpace:'nowrap', overflow:'hidden' }}>View Website</span>
+            </a>
           </div>
 
           <nav className="SN">
